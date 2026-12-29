@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manya J | Portfolio</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f111a;
+      overflow-x: hidden;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1a1c29;
+      padding: 20px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 20px #00ffff44;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 1.6em;
+      font-weight: bold;
+      color: #00ffff;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: rgba(0, 255, 255, 0.12);
+      border: 1px solid #00ffffaa;
+      color: #00ffff;
+      font-size: 0.95em;
+      border-radius: 15px;
+      padding: 10px 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 15px #00ffffaa;
+    }
+
+    .hero-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 78vh;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.8em, 7vw, 4.5em);
+      color: #00ffff;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h2 {
+      font-size: 1.6em;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      color: #ccc;
+      line-height: 1.8;
+      margin: 12px auto;
+      max-width: 680px;
+    }
+
+    .tagline {
+      color: #00ffff !important;
+      font-size: 1.1em;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 18px;
+      border: 1px solid #00ffff77;
+      border-radius: 20px;
+      color: #00ffff;
+      background: #00ffff12;
+    }
+
+    .btns { margin-top: 28px; }
+
+    .btns a {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 25px;
+      background: #00ffff;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btns a:hover {
+      background: #00cccc;
+      transform: translateY(-3px);
+    }
+
+    .socials {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      color: #fff;
+      font-size: 1.05em;
+      text-decoration: none;
+    }
+
+    .socials a:hover { color: #00ffff; }
+
+    .modal-card {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 850px;
+      width: 90%;
+      max-height: 78vh;
+      overflow-y: auto;
+      padding: 35px;
+      background: rgba(25, 29, 47, 0.97);
+      border: 1px solid #00ffff66;
+      border-radius: 22px;
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+      z-index: 10;
+      animation: popUp 0.35s ease;
+    }
+
+    .modal-card.active { display: block; }
+
+    .modal-card h3 {
+      font-size: 2em;
+      margin-bottom: 22px;
+      color: #00ffff;
+      text-align: center;
+    }
+
+    .modal-card h4 {
+      color: #00ffff;
+      margin: 15px 0 8px;
+    }
+
+    .modal-card p,
+    .modal-card ul {
+      font-size: 1.03em;
+      line-height: 1.8em;
+      color: #ddd;
+    }
+
+    .modal-card ul { padding-left: 25px; }
+    .modal-card li { margin-bottom: 10px; }
+
+    .modal-card a {
+      color: #00ffff;
+      text-decoration: none;
+    }
+
+    .skill-group { margin-bottom: 20px; }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skill-tags span {
+      background: #172d38;
+      border: 1px solid #00ffff66;
+      color: #00ffff;
+      padding: 9px 15px;
+      border-radius: 20px;
+      font-size: 0.95em;
+    }
+
+    .project {
+      background: rgba(0, 255, 255, 0.06);
+      border: 1px solid #00ffff44;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .project h4 { margin-top: 0; }
+    .project p { font-size: 0.98em; }
+
+    .close-btn {
+      display: block;
+      margin: 25px auto 0;
+      background: #00ffff;
+      color: #000;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      padding: 25px 10px;
+    }
+
+    @keyframes popUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -55%) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        justify-content: center;
+        padding: 18px;
+      }
+
+      nav { justify-content: center; }
+
+      nav button {
+        padding: 8px 11px;
+        font-size: 0.82em;
+      }
+
+      .modal-card {
+        width: 94%;
+        padding: 22px;
+        max-height: 80vh;
+      }
+
+      .modal-card h3 { font-size: 1.6em; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"> </div>
+
+  <nav>
+    <button class="active" onclick="showHome(this)">Home</button>
+    <button onclick="showSection(0,this)">About</button>
+    <button onclick="showSection(1,this)">Skills</button>
+    <button onclick="showSection(2,this)">Interests</button>
+    <button onclick="showSection(3,this)">Projects</button>
+    <button onclick="showSection(4,this)">Experience</button>
+    <button onclick="showSection(5,this)">Achievements</button>
+    <button onclick="showSection(6,this)">Certificates</button>
+  </nav>
+</header>
+
+<main class="hero-container">
+
+  <div class="hero-content" id="heroContent">
+
+    <h1>Manya J</h1>
+
+    <h2>Information Science & Technology</h2>
+
+    <p class="tagline">
+      Full-Stack Developer | Python Programmer | AI Enthusiast
+    </p>
+
+    <div class="status">
+      Final Year B.Tech Student | Presidency University, Bangalore
+    </div>
+
+    <p>
+      Resourceful and adaptable engineering student with knowledge
+      of programming, database management, web technologies and
+      problem-solving. I enjoy developing practical applications,
+      exploring emerging technologies and building solutions
+      through continuous learning and teamwork.
+    </p>
+
+    <div class="btns">
+      <a href="https://drive.google.com/file/d/1wW-ISKb07xi-rocRd7pG9JWVoju5lSv3/view?usp=drive_link"
+         target="_blank" rel="noopener">
+        Download Resume
+      </a>
+    </div>
+
+    <div class="socials">
+      <a href="mailto:manyamanya59896@gmail.com"> Email</a>
+      <a href="https://www.linkedin.com/in/manya-j-669272262"
+         target="_blank" rel="noopener"> LinkedIn</a>
+    </div>
+
+  </div>
+
+  <div class="modal-card" id="infoBox">
+    <div id="modalContent"></div>
+    <button class="close-btn" onclick="closeModal()">Close</button>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 Manya J. All rights reserved.
+</footer>
+
+<script>
+
+const slides = [
+
+  // ABOUT
+  `
+  <h3>About Me</h3>
+
+  <p>
+    I am currently pursuing my final year of B.Tech in
+    Information Science and Technology (AI and Data Science)
+    at Presidency University, Bangalore.
+  </p>
+
+  <p>
+    I have practical experience in Python programming, web
+    development, database management and AI-based applications
+    through academic projects, internships and hackathon
+    participation.
+  </p>
+
+  <p>
+    I enjoy working on real-world problems, learning new
+    technologies and developing applications that are useful
+    and easy to use. I also value teamwork, adaptability
+    and continuous improvement.
+  </p>
+
+  <p style="color:#00ffff; margin-top:15px;">
+    "Learn, Build, Improve."
+  </p>
+  `,
+
+  // SKILLS
+  `
+  <h3>Technical Skills</h3>
+
+  <div class="skill-group">
+    <h4>Programming Languages</h4>
+    <div class="skill-tags">
+      <span>Python</span>
+      <span>Java</span>
+      <span>C</span>
+      <span>C++</span>
+      <span>JavaScript</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Web Technologies</h4>
+    <div class="skill-tags">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Django</span>
+      <span>Flask</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Database Management</h4>
+    <div class="skill-tags">
+      <span>SQL</span>
+      <span>MySQL</span>
+      <span>SQLite</span>
+      <span>PostgreSQL</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Tools & Technologies</h4>
+    <div class="skill-tags">
+      <span>Git</span>
+      <span>GitHub</span>
+      <span>VS Code</span>
+      <span>REST APIs</span>
+      <span>Stripe API</span>
+      <span>Celery</span>
+      <span>Redis</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Additional Knowledge</h4>
+    <div class="skill-tags">
+      <span>Generative AI</span>
+      <span>AI/ML Fundamentals</span>
+      <span>Natural Language Processing</span>
+      <span>Problem Solving</span>
+      <span>Database Management</span>
+    </div>
+  </div>
+  `,
+
+  // INTERESTS
+  `
+  <h3>Areas of Interest</h3>
+
+  <ul>
+    <li>Full-Stack Web Development</li>
+    <li>Python and Software Development</li>
+    <li>Artificial Intelligence and Machine Learning</li>
+    <li>Generative AI and Natural Language Processing</li>
+    <li>Backend Development and Database Management</li>
+    <li>Application Development</li>
+    <li>Problem Solving and Learning New Technologies</li>
+  </ul>
+  `,
+
+  // PROJECTS
+  `
+  <h3>My Projects</h3>
+
+  <div class="project">
+    <h4>1. Prompt Patrol – AI-Sentinel</h4>
+    <p><b>Technologies:</b> Python, Flask, JavaScript,
+    Generative AI, NLP</p>
+    <p>
+      Developed a Generative AI governance solution that
+      monitors prompts and files to identify sensitive
+      information and potential data leaks. It provides
+      risk-based alerts and allows users to review, edit,
+      cancel or regenerate prompts before submission.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>2. BookMySeat – Movie Ticket Booking System</h4>
+    <p><b>Technologies:</b> Python, Django, HTML, CSS,
+    JavaScript, SQL, Stripe, Celery, Redis</p>
+    <p>
+      Developed a movie ticket booking application with
+      user authentication, movie listings, seat selection
+      and booking management. Integrated Stripe for online
+      payments and implemented booking confirmation emails
+      with background task processing.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>3. Lost and Found Management System</h4>
+    <p><b>Technologies:</b> HTML, CSS, JavaScript,
+    Python, Django, SQLite</p>
+    <p>
+      Built a web-based application that allows users
+      to report, search and manage lost and found items.
+      Implemented item categorization and search
+      functionality to make finding reported items easier.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>4. CuraCare Clinic Website</h4>
+    <p><b>Technologies:</b> HTML, CSS, JavaScript</p>
+    <p>
+      Designed and developed a clinic website to display
+      healthcare services, doctor information and
+      appointment-related details through a responsive
+      and user-friendly interface.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>5. SafeGuard AI – Personal Safety Solution</h4>
+    <p><b>Technologies:</b> AI, GPS, Smartphone Sensors,
+    SHA-256</p>
+    <p>
+      Explored an AI-based personal safety solution
+      using smartphone sensors and GPS anomaly detection
+      to identify possible emergency situations and
+      support emergency response. Included an approach
+      for protecting evidence integrity.
+    </p>
+  </div>
+  `,
+
+  // EXPERIENCE
+  `
+  <h3>Internships & Experience</h3>
+
+  <div class="project">
+    <h4>VaultofCodes – Web Development Intern</h4>
+    <p><b>Duration:</b> 2 Months</p>
+    <p>
+      Worked on frontend development using HTML, CSS
+      and JavaScript. Developed a clinic website and
+      gained practical experience in designing web pages
+      and managing project files using GitHub.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>SystemTron – SQL Intern</h4>
+    <p><b>Duration:</b> 1 Month</p>
+    <p>
+      Worked with SQL queries for data extraction,
+      transformation, filtering and aggregation.
+      Practised data cleaning and validation to
+      understand database operations.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>Edunet Foundation – AICTE Internship</h4>
+    <p>
+      Gained practical exposure to emerging technologies
+      through an industry-oriented internship programme.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>Elevence Skills – Intern</h4>
+    <p>
+      Gained additional learning and practical exposure
+      through internship activities, strengthening
+      professional skills and technical knowledge.
+    </p>
+  </div>
+  `,
+
+  // ACHIEVEMENTS
+  `
+  <h3>Achievements & Recognition</h3>
+
+  <div class="project">
+    <h4>Projexa Project Expo – Top 10</h4>
+    <p>
+      Secured a Top 10 position at the Projexa Project Expo
+      for project presentation and demonstration.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>Smart India Hackathon 2025 – Top 7</h4>
+    <p>
+      Achieved a Top 7 position in Smart India Hackathon 2025
+      through teamwork, problem-solving and project development.
+    </p>
+  </div>
+
+  <div class="project">
+    <h4>Smart India Hackathon 2026 – Finale Selection</h4>
+    <p>
+      Participated as a team leader with Prompt Patrol /
+      AI-Sentinel, a Generative AI governance solution,
+      selected for the 2026 finale.
+    </p>
+  </div>
+  `,
+
+  // CERTIFICATIONS
+  `
+  <h3>Certifications</h3>
+
+  <ul>
+    <li>IBM Certification</li>
+    <li>AWS Certification</li>
+    <li>TATA Certification</li>
+    <li>Edunet Foundation Internship Certificate</li>
+    <li>VaultofCodes Internship Certificate</li>
+    <li>SystemTron Internship Certificate</li>
+    <li>Letter of Recommendation</li>
+  </ul>
+
+  <p style="margin-top:20px; text-align:center;">
+    <a href="https://drive.google.com/drive/folders/1RteR_cRdqlQvZae_Las97hm0Qgxfo2I4"
+       target="_blank" rel="noopener">
+       View Certificates
+    </a>
+  </p>
+  `
+];
+
+function showSection(index, btn) {
+  document.getElementById('modalContent').innerHTML = slides[index];
+  document.getElementById('infoBox').classList.add('active');
+  document.getElementById('heroContent').style.display = 'none';
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  btn.classList.add('active');
+}
+
+function showHome(btn) {
+  closeModal();
+
+  document.getElementById('heroContent').style.display = 'block';
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  btn.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('infoBox').classList.remove('active');
+  document.getElementById('modalContent').innerHTML = '';
+
+  document.getElementById('heroContent').style.display = 'block';
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  document.querySelector('nav button').classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
